@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "In-Page Content Idea Generator (IdeaSpark)",
+  "version": "0.1.0",
+  "description": "In-Page Content Idea Generator - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_title": "In-Page Content Idea Generator"
+  }
+}

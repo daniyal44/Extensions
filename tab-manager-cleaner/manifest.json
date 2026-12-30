@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "TabSweep - Tab Manager & Cleaner",
+  "version": "1.0.0",
+  "description": "List, search and close tabs: duplicates, others, right of active, or a query. Local.",
+  "permissions": ["tabs", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "TabSweep" }
+}

@@ -184,6 +184,18 @@ async function fetchMyMemory(text, sourceLanguage, targetLanguage) {
   });
 }
 
+// Google's public endpoint gives better quality than MyMemory, but it is
+// burst-sensitive. Use it for translation and fall back to MyMemory when it is
+// rate-limited or unavailable; both return the same array shape.
+async function requestTranslation(text, sourceLanguage, targetLanguage) {
+  try {
+    return await fetchGoogleData(text, sourceLanguage, targetLanguage);
+  } catch (error) {
+    if (!error || !error.retryable) throw error;
+    return await fetchMyMemory(text, sourceLanguage, targetLanguage);
+  }
+}
+
 async function ensureContentScript(tabId) {
   try {
     await Promise.race([
@@ -324,7 +336,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           message.sourceLanguage,
           message.targetLanguage,
         )
-      : fetchMyMemory(
+      : requestTranslation(
           message.text,
           message.sourceLanguage,
           message.targetLanguage,
@@ -395,6 +407,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           currentLanguage: null,
           translatedNodes: 0,
           error: error.message,
+        }),
+      );
+    return true;
+  }
+
+  if (message.action === "ensureContent") {
+    const tabId = Number(message.tabId);
+    if (!tabId) {
+      sendResponse({ ok: false, error: "No tab available." });
+      return false;
+    }
+
+    ensureContentScript(tabId)
+      .then(() => sendResponse({ ok: true }))
+      .catch((error) =>
+        sendResponse({
+          ok: false,
+          error: error.message || "Could not prepare this page.",
         }),
       );
     return true;

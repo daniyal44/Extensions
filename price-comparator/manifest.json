@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PriceScout - Price Comparator (Demo)",
+  "version": "1.0.0",
+  "description": "Compare a product's price across retailers. Demo mode uses local estimates until an affiliate/API feed is connected.",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "PriceScout", "default_popup": "popup.html" }
+}

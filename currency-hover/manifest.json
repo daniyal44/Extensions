@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "HoverConvert - Currency on Hover",
+  "version": "1.0.0",
+  "description": "Hover over a price to see it in your home currency. Rates refresh daily; offline fallback included.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://open.er-api.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "HoverConvert", "default_popup": "popup.html" }
+}

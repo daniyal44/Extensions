@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Meeting Summarizer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Meeting Summarizer</h1>
+    <p class="badge">Demo engine &middot; local</p>
+  </header>
+
+  <form id="summarize-form">
+    <label for="transcript">Transcript</label>
+    <textarea id="transcript" rows="8" placeholder="Paste meeting notes or transcript text here..."></textarea>
+    <div class="row">
+      <button class="primary" type="submit">Summarize</button>
+      <button id="clear" class="secondary" type="button">Clear</button>
+    </div>
+  </form>
+
+  <section id="output-section" hidden>
+    <h2>Result</h2>
+    <p id="summary" class="summary"></p>
+    <h3>Key points</h3>
+    <ul id="key-points"></ul>
+    <h3>Action items</h3>
+    <ul id="action-items"></ul>
+    <p id="no-actions" class="empty" hidden>No action items detected.</p>
+    <div class="row">
+      <button id="copy-summary" class="secondary" type="button">Copy summary</button>
+      <button id="copy-actions" class="secondary" type="button">Copy action items</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>History <span id="history-count" class="count"></span></h2>
+    <ul id="history-list"></ul>
+    <p id="history-empty" class="empty">No saved summaries yet.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

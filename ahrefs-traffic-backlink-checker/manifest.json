@@ -1,20 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Ahrefs SEO Quick Checker",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "description": "Quickly check traffic and backlinks for any Google search result using Ahrefs free tools. One-click access to SEO insights.",
-  "author": "Your Name",
-  
+  "author": "Zyphuel",
+
   "permissions": [
     "tabs",
-    "scripting",
-    "activeTab"
+    "scripting"
   ],
-  
+
   "host_permissions": [
     "https://ahrefs.com/*"
   ],
-  
+
   "content_scripts": [
     {
       "matches": [
@@ -37,20 +36,22 @@
       "run_at": "document_idle"
     }
   ],
-  
+
   "background": {
     "service_worker": "background.js"
   },
-  
+
   "icons": {
     "16": "icon16.png",
+    "32": "icon32.png",
     "48": "icon48.png",
     "128": "icon128.png"
   },
-  
+
   "action": {
     "default_icon": {
       "16": "icon16.png",
+      "32": "icon32.png",
       "48": "icon48.png",
       "128": "icon128.png"
     },

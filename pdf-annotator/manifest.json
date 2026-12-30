@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Annotation Tool (PDFHighlighter)",
+  "version": "0.1.0",
+  "description": "PDF Annotation Tool - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_title": "PDF Annotation Tool"
+  }
+}

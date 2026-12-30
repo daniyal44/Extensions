@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "RepoDash - GitHub Repo Dashboard",
+  "version": "1.0.0",
+  "description": "Track GitHub repositories: stars, forks, open issues, last update and staleness. Demo mode without a token.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.github.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "RepoDash" },
+  "chrome_url_overrides": { "newtab": "dashboard.html" }
+}

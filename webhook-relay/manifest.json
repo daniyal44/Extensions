@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HookRelay - Webhook Event Log",
+  "version": "1.0.0",
+  "description": "Local webhook relay simulator: log incoming events, filter by path/action, replay and inspect payloads.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "HookRelay" },
+  "chrome_url_overrides": { "newtab": "dashboard.html" }
+}

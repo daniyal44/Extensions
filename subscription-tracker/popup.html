@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SubTrack</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>SubTrack</h1>
+    <p class="badge">Local only</p>
+  </header>
+
+  <section>
+    <h2>Add / edit subscription</h2>
+    <form id="form">
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="80" placeholder="Netflix" required>
+      <div class="row">
+        <div>
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="0.01" step="0.01" placeholder="9.99" required>
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <input id="currency" type="text" maxlength="3" value="USD">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="interval">Interval</label>
+          <select id="interval">
+            <option value="weekly">Weekly</option>
+            <option value="monthly" selected>Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
+        <div>
+          <label for="remind">Remind (days before)</label>
+          <input id="remind" type="number" min="0" max="365" value="0">
+        </div>
+      </div>
+      <label for="next-due">Next due</label>
+      <input id="next-due" type="datetime-local" required>
+      <label for="note">Note (optional)</label>
+      <input id="note" type="text" maxlength="200" placeholder="Streaming, gym...">
+      <div class="row">
+        <button id="save" class="primary" type="submit">Add subscription</button>
+        <button id="cancel" class="secondary" type="button" hidden>Cancel</button>
+      </div>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Upcoming</h2>
+    <ul id="subs"></ul>
+    <p id="empty" class="empty">No subscriptions yet.</p>
+  </section>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

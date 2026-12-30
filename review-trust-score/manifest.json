@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "ReviewGuard - Review Trust Score",
+  "version": "1.0.0",
+  "description": "Score product reviews for signs of manipulation: duplicates, short text, uniform ratings, bursts.",
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "ReviewGuard", "default_popup": "popup.html" }
+}

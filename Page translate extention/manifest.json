@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Page Translator",
-  "version": "1.2.0",
+  "version": "1.3.1",
   "description": "Auto-detects the source language of any web page and translates it in one click. Choose a target language, restore the original, translate by voice, or auto-translate new pages.",
   "minimum_chrome_version": "102",
   "permissions": ["storage", "scripting"],

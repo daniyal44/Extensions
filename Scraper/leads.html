@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Lead Scraper — Batch Leads</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f6fa;
+        --card: #ffffff;
+        --ink: #172033;
+        --muted: #5d6b82;
+        --line: #dbe2ec;
+        --brand: #1f3a68;
+        --brand-2: #2f61b5;
+        --ok: #17663f;
+        --error: #a3282b;
+        --soft: #eef3fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px/1.45 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 22px 28px;
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .eyebrow {
+        margin: 0 0 4px;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .header-sub {
+        margin: 6px 0 0;
+        color: #d8e2f0;
+        max-width: 720px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .version {
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 20px 22px 40px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 8px 24px rgba(23, 32, 51, 0.06);
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-size: 17px;
+      }
+
+      .modes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        margin-bottom: 14px;
+      }
+
+      .modes label,
+      .options label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+      }
+
+      label {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      textarea,
+      input[type="text"],
+      input[type="password"],
+      input[type="number"],
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 9px 10px;
+        font: inherit;
+        font-weight: 400;
+        background: #fff;
+        color: var(--ink);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 104px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 12.5px;
+      }
+
+      textarea:disabled {
+        background: #f0f3f8;
+        color: #7a869a;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px 18px;
+        margin-top: 14px;
+        padding: 12px;
+        background: var(--soft);
+        border-radius: 10px;
+      }
+
+      .options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      .options input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+
+      .options input[type="number"] {
+        max-width: 120px;
+      }
+
+      .note {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      button {
+        border: 1px solid transparent;
+        border-radius: 9px;
+        padding: 10px 14px;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        background: #e9edf4;
+        color: var(--ink);
+      }
+
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      button.primary {
+        background: var(--brand-2);
+        color: #fff;
+      }
+
+      button.ghost {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.4);
+        color: #fff;
+      }
+
+      button.ghost.dark {
+        border-color: var(--line);
+        color: var(--ink);
+      }
+
+      .status {
+        min-height: 20px;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .status.error {
+        color: var(--error);
+      }
+
+      .status.success {
+        color: var(--ok);
+      }
+
+      .progress {
+        height: 8px;
+        margin-top: 8px;
+        background: #e6eaf1;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress div {
+        width: 0;
+        height: 100%;
+        background: var(--brand-2);
+        transition: width 0.15s ease;
+      }
+
+      .errors {
+        margin-top: 10px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .errors p {
+        margin: 0;
+        padding: 8px 10px;
+        background: #fff1f1;
+        border: 1px solid #f3c9ca;
+        border-radius: 8px;
+        color: #7d1f21;
+        font-size: 12.5px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+      }
+
+      .pill {
+        display: inline-block;
+        margin-left: 8px;
+        background: var(--soft);
+        color: var(--brand);
+        border-radius: 999px;
+        padding: 2px 9px;
+        font-size: 12px;
+        vertical-align: 2px;
+      }
+
+      .export-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .export-row select {
+        width: auto;
+        min-width: 130px;
+      }
+
+      .table-wrap {
+        max-height: 62vh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f7f9fc;
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+
+      tbody td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #edf1f6;
+        vertical-align: top;
+        max-width: 260px;
+        overflow-wrap: anywhere;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #fbfcfe;
+      }
+
+      .empty {
+        margin: 18px 0 4px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding: 18px;
+        }
+
+        main {
+          padding: 14px;
+        }
+
+        .card {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">Contact Scraper Pro</p>
+        <h1>Batch Lead Scraper</h1>
+        <p class="header-sub">
+          Scrape leads from website URLs and Google Maps, merge duplicates,
+          store them locally, and export CSV, Excel, Word or PDF.
+        </p>
+      </div>
+      <div class="header-actions">
+        <span class="version" id="version">v1.4.0</span>
+        <button id="openPopup" class="ghost" type="button">Open popup</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="sourcesTitle">
+        <h2 id="sourcesTitle">Sources</h2>
+
+        <div class="modes" role="group" aria-label="Source mode">
+          <label
+            ><input type="radio" name="mode" value="websites" checked />
+            Websites</label
+          >
+          <label
+            ><input type="radio" name="mode" value="maps" /> Google Maps</label
+          >
+          <label><input type="radio" name="mode" value="both" /> Both</label>
+        </div>
+
+        <div class="grid">
+          <label>
+            Website URLs (one per line)
+            <textarea
+              id="websites"
+              placeholder="https://example.com/cafe&#10;https://example.com/shop"
+            ></textarea>
+          </label>
+          <label>
+            Google Maps search terms or place URLs (one per line)
+            <textarea
+              id="maps"
+              placeholder="cafe Lahore&#10;https://www.google.com/maps/place/..."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="options">
+          <label>
+            Google Places API key (for Maps search)
+            <input
+              id="apiKey"
+              type="password"
+              placeholder="Paste a Google Maps/Places API key"
+            />
+          </label>
+          <label>
+            <input id="scrapeWebsites" type="checkbox" checked />
+            Scrape Maps websites for emails/phones
+          </label>
+          <label>
+            <input id="dedupe" type="checkbox" checked />
+            Dedupe leads
+          </label>
+          <label>
+            Max leads
+            <input id="limit" type="number" min="1" max="2000" value="200" />
+          </label>
+        </div>
+
+        <p class="note">
+          Google Maps: use a Places API key for searches. Without a key, paste
+          Maps place URLs; bulk Maps UI scraping is not recommended (Google
+          ToS). Websites: use public data you are allowed to use.
+        </p>
+
+        <div class="actions">
+          <button id="run" class="primary" type="button">Run leads</button>
+          <button id="clear" class="ghost dark" type="button">
+            Clear saved leads
+          </button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div class="progress" aria-hidden="true">
+          <div id="progressBar"></div>
+        </div>
+        <div id="errors" class="errors"></div>
+      </section>
+
+      <section class="card" aria-labelledby="leadsTitle">
+        <div class="section-head">
+          <h2 id="leadsTitle">
+            Saved leads <span id="leadCount" class="pill">0</span>
+          </h2>
+          <div class="export-row">
+            <select id="exportScope" aria-label="Export scope">
+              <option value="all">All saved</option>
+              <option value="current">Current run</option>
+            </select>
+            <select id="exportFormat" aria-label="Export format">
+              <option value="csv">CSV</option>
+              <option value="xlsx">Excel</option>
+              <option value="docx">Word</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <button id="export" class="primary" type="button">Export</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="tableWrap" hidden>
+          <table>
+            <thead id="leadsHead"></thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="empty">No leads yet. Add sources and run.</p>
+      </section>
+    </main>
+
+    <script src="lead-core.js"></script>
+    <script src="lead-engine.js"></script>
+    <script src="leads.js"></script>
+  </body>
+</html>

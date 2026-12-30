@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body {
+  width: 360px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+  background: #fff;
+}
+header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 13px; margin: 12px 0 6px; }
+.badge {
+  margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: .04em;
+  color: #57606a; background: #f6f8fa; border-radius: 999px; padding: 2px 6px;
+}
+form { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 11px; color: #57606a; }
+input, select {
+  width: 100%; padding: 6px 8px; font: inherit;
+  border: 1px solid #d0d7de; border-radius: 6px;
+}
+.row { display: flex; gap: 8px; }
+.row > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.row.three { margin-bottom: 8px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid transparent;
+  padding: 7px 10px;
+}
+button.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+button.primary:hover { background: #1a5fd0; }
+button.icon {
+  padding: 0 8px; border: 1px solid #d0d7de; background: #f6f8fa; color: #57606a;
+}
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+li.task {
+  display: flex; align-items: flex-start; gap: 8px;
+  border: 1px solid #d0d7de; border-radius: 8px; padding: 8px;
+}
+.task-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.task-title { font-weight: 500; word-break: break-word; }
+.task-meta { font-size: 11px; color: #57606a; }
+.empty { color: #57606a; font-size: 12px; margin: 4px 0; }
+.block {
+  display: flex; gap: 8px; padding: 6px 8px; margin-bottom: 4px;
+  border-left: 3px solid #1f6feb; background: #f6f8fa; border-radius: 4px;
+}
+.block.break { border-left-color: #d0d7de; color: #57606a; }
+.block .time { font-variant-numeric: tabular-nums; color: #57606a; min-width: 96px; }
+.block .label { font-weight: 500; }
+.unscheduled { color: #b42318; font-size: 12px; margin: 6px 0 0; }
+.warning { color: #9a6700; font-size: 12px; margin: 4px 0 0; }
+#status { min-height: 16px; color: #57606a; font-size: 12px; margin: 8px 0 0; }
+#status:empty { display: none; }
+:focus-visible { outline: 2px solid #1f6feb; outline-offset: 1px; }

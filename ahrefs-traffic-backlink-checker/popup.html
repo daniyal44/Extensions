@@ -177,10 +177,43 @@
     }
 
     .loading {
-      opacity: 0.6;
-      pointer-events: none;
-    }
-  </style>
+          opacity: 0.6;
+          pointer-events: none;
+        }
+
+        .status {
+          min-height: 16px;
+          margin: 12px 0 0;
+          color: #5b6475;
+          font-size: 12px;
+          line-height: 1.4;
+        }
+
+        .status[data-state="success"] {
+          color: #15803d;
+        }
+
+        .status[data-state="error"] {
+          color: #b91c1c;
+        }
+
+        .status[data-state="success"]::before {
+          content: "\2713  ";
+          font-weight: 700;
+        }
+
+        .status[data-state="error"]::before {
+          content: "\2715  ";
+          font-weight: 700;
+        }
+
+        .action-btn:disabled {
+          cursor: not-allowed;
+          opacity: 0.6;
+          transform: none;
+          box-shadow: none;
+        }
+      </style>
 </head>
 <body>
   <div class="container">
@@ -201,30 +234,33 @@
       </div>
 
       <div class="actions" id="actions">
-        <button class="action-btn btn-both" id="btnBoth">
-          <span>Check Both</span>
-          <span class="btn-icon">⚡</span>
-        </button>
-        <button class="action-btn btn-traffic" id="btnTraffic">
-          <span>Check Traffic</span>
-          <span class="btn-icon">📊</span>
-        </button>
-        <button class="action-btn btn-backlinks" id="btnBacklinks">
-          <span>Check Backlinks</span>
-          <span class="btn-icon">🔗</span>
-        </button>
-      </div>
+              <button class="action-btn btn-both" id="btnBoth">
+                <span>Check Both</span>
+                <span class="btn-icon">⚡</span>
+              </button>
+              <button class="action-btn btn-traffic" id="btnTraffic">
+                <span>Check Traffic</span>
+                <span class="btn-icon">📊</span>
+              </button>
+              <button class="action-btn btn-backlinks" id="btnBacklinks">
+                <span>Check Backlinks</span>
+                <span class="btn-icon">🔗</span>
+              </button>
+            </div>
 
-      <div class="divider"></div>
+            <div id="status" class="status" role="status" aria-live="polite"></div>
 
-      <div class="info-section">
-        <strong>Tip:</strong> You can also use the buttons that appear next to Google search results for quick access.
-      </div>
+            <div class="divider"></div>
+
+            <div class="info-section">
+              <strong>Tip:</strong> these open Ahrefs' free tools in a new tab and fill
+              in the current URL. Some reports may require an Ahrefs account or a paid plan.
+            </div>
     </div>
 
     <div class="footer">
       <div style="margin-bottom: 6px;">
-        <strong>Extension v2.0.0</strong>
+        <strong>Extension v2.0.2</strong>
       </div>
       <div style="font-size: 9px; line-height: 1.6; color: #666;">
         <div style="margin-bottom: 3px;">🚀 Developed By:</div>

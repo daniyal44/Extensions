@@ -1,0 +1,12 @@
+{
+  "name": "smartschedule",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartSchedule - daily task planner demo (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

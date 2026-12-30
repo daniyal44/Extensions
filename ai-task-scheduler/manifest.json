@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "SmartSchedule - Daily Task Planner (Demo)",
+  "version": "1.0.0",
+  "description": "Turn your to-do list into a time-blocked day plan using a local scheduling engine (demo mode).",
+  "permissions": ["storage", "alarms", "notifications"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "SmartSchedule - build your day plan",
+    "default_popup": "popup.html"
+  }
+}

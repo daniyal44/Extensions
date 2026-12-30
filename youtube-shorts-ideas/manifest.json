@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "ShortIdea - YouTube Shorts Idea Miner",
+  "version": "1.0.0",
+  "description": "Generate Shorts ideas from your channel title and recent video titles. Cached per channel.",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "ShortIdea" }
+}

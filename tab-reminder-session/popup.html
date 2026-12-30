@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TabKeeper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>TabKeeper</h1>
+    <p id="badge-count" class="badge">No idle tabs</p>
+  </header>
+
+  <section>
+    <h2>Settings</h2>
+    <label class="check"><input id="enabled" type="checkbox"> Enable idle reminders</label>
+    <div class="row three">
+      <div>
+        <label for="idle-min">Idle after (min)</label>
+        <input id="idle-min" type="number" min="1" max="10080">
+      </div>
+      <div>
+        <label for="check-min">Check every (min)</label>
+        <input id="check-min" type="number" min="1" max="10080">
+      </div>
+      <div>
+        <label for="snooze-min">Snooze (min)</label>
+        <input id="snooze-min" type="number" min="1" max="10080">
+      </div>
+    </div>
+    <button id="save-settings" class="primary" type="button">Save settings</button>
+  </section>
+
+  <section>
+    <h2>Idle tabs <span id="idle-count" class="count"></span></h2>
+    <ul id="idle-list"></ul>
+    <p id="idle-empty" class="empty">No idle tabs. Nice.</p>
+  </section>
+
+  <section>
+    <h2>Sessions</h2>
+    <div class="row">
+      <input id="session-name" type="text" maxlength="60" placeholder="Session name">
+      <button id="save-session" class="primary" type="button">Save window</button>
+    </div>
+    <ul id="session-list"></ul>
+    <p id="session-empty" class="empty">No saved sessions.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

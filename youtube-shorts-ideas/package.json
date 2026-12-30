@@ -1,0 +1,12 @@
+{
+  "name": "youtube-shorts-ideas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShortIdea - YouTube Shorts idea miner (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

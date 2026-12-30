@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Break Reminder / Eye Care Notifier (RestfulEyes)",
+  "version": "0.1.0",
+  "description": "Break Reminder / Eye Care Notifier - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Break Reminder / Eye Care Notifier"
+  }
+}

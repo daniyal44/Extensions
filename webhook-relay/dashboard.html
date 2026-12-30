@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HookRelay - Webhook Event Log</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>HookRelay</h1>
+      <p class="subtitle">Simulate incoming webhooks, inspect them and replay them.</p>
+    </div>
+    <span class="source">Local only</span>
+  </header>
+
+  <section class="panel">
+    <div class="grid">
+      <label for="path">Path</label>
+      <input id="path" type="text" placeholder="/hooks/payments" value="/hooks/payments">
+
+      <label for="method">Method</label>
+      <select id="method">
+        <option value="POST" selected>POST</option>
+        <option value="GET">GET</option>
+        <option value="PUT">PUT</option>
+        <option value="DELETE">DELETE</option>
+      </select>
+
+      <label for="headers">Headers (one per line: Name: value)</label>
+      <textarea id="headers" rows="3" spellcheck="false">Content-Type: application/json
+X-Signature: demo</textarea>
+
+      <label for="body">Body (JSON or text)</label>
+      <textarea id="body" rows="4" spellcheck="false">{"action": "payment.succeeded", "amount": 100, "currency": "USD"}</textarea>
+    </div>
+
+    <div class="row">
+      <button id="send" class="primary" type="button">Send event</button>
+      <button id="clear" type="button">Clear all</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="filters">
+    <label for="filter-path">Filter by path</label>
+    <input id="filter-path" type="search" placeholder="/hooks">
+    <label for="filter-action">Filter by action</label>
+    <input id="filter-action" type="search" placeholder="payment">
+  </section>
+
+  <p id="replay-result" class="replay-result" role="status" aria-live="polite"></p>
+  <main id="list" class="list"></main>
+
+  <script src="logic.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,17 +1,31 @@
 {
   "manifest_version": 3,
   "name": "Contact Scraper Pro",
-  "version": "1.0",
-  "description": "Scrape emails, phone numbers, company info from websites",
-  "permissions": ["scripting", "activeTab", "downloads"],
-  "host_permissions": ["<all_urls>"],
+  "version": "1.4.0",
+  "description": "Extract leads from the current page or batch website URLs and Google Maps (Places API), dedupe and store them, then export CSV, Excel, Word or PDF.",
+  "minimum_chrome_version": "102",
+  "permissions": ["scripting", "storage", "tabs"],
+  "host_permissions": ["http://*/*", "https://*/*"],
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"]
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
     }
   ]
 }

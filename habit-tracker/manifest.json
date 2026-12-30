@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Daily Habit Tracker (HabitHive)",
+  "version": "0.1.0",
+  "description": "Daily Habit Tracker - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "action": {
+    "default_title": "Daily Habit Tracker"
+  }
+}

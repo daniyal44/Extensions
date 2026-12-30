@@ -190,7 +190,7 @@
   // Content scripts are subject to the page's CORS policy, so the actual HTTP
   // call is made by the service worker (which has host permissions). The
   // content script only orchestrates retries, caching, and progress.
-  async function fetchGoogle(text, sourceLanguage, targetLanguage, mode) {
+  async function fetchTranslation(text, sourceLanguage, targetLanguage, mode) {
     const request = Promise.resolve()
       .then(() =>
         chrome.runtime.sendMessage({
@@ -230,7 +230,7 @@
   }
 
   async function requestTranslation(text, targetLanguage, sourceLanguage) {
-    const data = await fetchGoogle(
+    const data = await fetchTranslation(
       text,
       sourceLanguage,
       targetLanguage,
@@ -513,7 +513,7 @@
   }
 
   async function requestDetection(sample) {
-    const data = await fetchGoogle(sample, null, "en", "detect");
+    const data = await fetchTranslation(sample, null, "en", "detect");
     const language =
       Array.isArray(data) && typeof data[2] === "string" ? data[2] : "";
     if (!language) {

@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Web Citation Generator (CiteMate)",
+  "version": "0.1.0",
+  "description": "Web Citation Generator - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Web Citation Generator"
+  }
+}

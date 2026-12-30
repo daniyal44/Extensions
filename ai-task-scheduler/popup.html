@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SmartSchedule</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>SmartSchedule</h1>
+    <p class="badge">Demo engine &middot; local scheduling</p>
+  </header>
+
+  <form id="add-form" autocomplete="off">
+    <label for="title">Task</label>
+    <input id="title" type="text" maxlength="300" placeholder="What needs doing?" required>
+    <div class="row">
+      <div>
+        <label for="minutes">Minutes</label>
+        <input id="minutes" type="number" min="1" max="1440" step="1" value="30" required>
+      </div>
+      <div>
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option value="1">Low</option>
+          <option value="2" selected>Normal</option>
+          <option value="3">High</option>
+        </select>
+      </div>
+    </div>
+    <label for="deadline">Due (optional)</label>
+    <input id="deadline" type="datetime-local">
+    <button class="primary" type="submit">Add task</button>
+  </form>
+
+  <section>
+    <h2>Tasks <span id="task-count" class="count"></span></h2>
+    <ul id="task-list"></ul>
+    <p id="task-empty" class="empty">No tasks yet.</p>
+  </section>
+
+  <section>
+    <h2>Day</h2>
+    <div class="row three">
+      <div>
+        <label for="work-start">From</label>
+        <input id="work-start" type="time" value="09:00">
+      </div>
+      <div>
+        <label for="work-end">To</label>
+        <input id="work-end" type="time" value="17:00">
+      </div>
+      <div>
+        <label for="break-min">Break (min)</label>
+        <input id="break-min" type="number" min="0" max="120" value="10">
+      </div>
+    </div>
+    <button id="generate" class="primary" type="button">Generate schedule</button>
+  </section>
+
+  <section>
+    <h2>Schedule</h2>
+    <div id="schedule"></div>
+    <p id="schedule-empty" class="empty">Generate a schedule to see your day.</p>
+    <div id="warnings"></div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

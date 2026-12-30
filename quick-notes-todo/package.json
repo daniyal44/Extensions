@@ -1,0 +1,12 @@
+{
+  "name": "quick-notes-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PageNotes - contextual notes and to-dos (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

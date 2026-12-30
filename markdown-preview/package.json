@@ -1,0 +1,12 @@
+{
+  "name": "markdown-preview",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MdPreview - live markdown preview (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "WebTasker - In-Page Task Overlay",
+  "version": "1.0.0",
+  "description": "Capture tasks from any page in a floating overlay, with due-date reminders.",
+  "permissions": ["storage", "notifications"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "WebTasker - show/hide task panel" }
+}

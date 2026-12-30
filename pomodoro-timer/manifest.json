@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Pomo - Focus Timer",
+  "version": "1.0.0",
+  "description": "Pomodoro focus/break timer with notifications and daily session stats. Runs locally.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Pomo" }
+}

@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Meeting Summarizer - Demo",
+  "version": "1.0.0",
+  "description": "Paste a meeting transcript and get a summary, key points and action items with a local demo engine.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Meeting Summarizer",
+    "default_popup": "popup.html"
+  }
+}

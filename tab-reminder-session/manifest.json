@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "TabKeeper - Idle Tabs and Sessions",
+  "version": "1.0.0",
+  "description": "Get reminded about idle tabs, close or bookmark them, and save/restore window sessions.",
+  "permissions": ["tabs", "storage", "notifications", "bookmarks"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "TabKeeper", "default_popup": "popup.html" }
+}

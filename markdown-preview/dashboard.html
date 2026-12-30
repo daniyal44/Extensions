@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MdPreview - Markdown Preview</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>MdPreview</h1>
+      <p class="subtitle">Live Markdown preview. Local rendering, no API key.</p>
+    </div>
+    <div class="actions">
+      <button id="sample" type="button">Load sample</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="copy-html" type="button">Copy HTML</button>
+      <button id="download-html" class="primary" type="button">Download HTML</button>
+    </div>
+  </header>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <main class="panes">
+    <section class="pane">
+      <h2>Source</h2>
+      <textarea id="editor" spellcheck="false"></textarea>
+    </section>
+    <section class="pane">
+      <h2>Preview <span id="word-count" class="count"></span></h2>
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Speed-Reading / Focus Enhancer (ReadFlow)",
+  "version": "0.1.0",
+  "description": "Speed-Reading / Focus Enhancer - Chrome extension. See MASTER_PROMPT.md for the full specification.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Speed-Reading / Focus Enhancer"
+  }
+}

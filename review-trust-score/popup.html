@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ReviewGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>ReviewGuard</h1>
+    <p class="badge">Heuristics</p>
+  </header>
+
+  <section>
+    <h2>Analyze</h2>
+    <button id="analyze" class="primary" type="button">Analyze this page</button>
+    <p id="page-status" class="status" role="status" aria-live="polite"></p>
+
+    <details id="paste-details">
+      <summary>Or paste reviews</summary>
+      <label for="paste">One review per line: "5|2024-01-01|Text here|true" or plain text</label>
+      <textarea id="paste" rows="6" placeholder="5|2024-01-01|Excellent battery life and comfortable to wear.|true&#10;4|2024-02-02|Comfortable, sound is good for the price."></textarea>
+      <button id="analyze-paste" class="secondary" type="button">Analyze pasted reviews</button>
+    </details>
+  </section>
+
+  <section>
+    <h2>Result</h2>
+    <p id="empty" class="empty">No analysis yet.</p>
+    <div id="result" hidden>
+      <div class="score-row">
+        <div id="score" class="score">0</div>
+        <div class="score-meta">
+          <div id="label" class="label">—</div>
+          <div id="summary" class="summary"></div>
+        </div>
+      </div>
+      <div id="flags" class="flags"></div>
+      <h3>Breakdown</h3>
+      <ul id="breakdown" class="breakdown"></ul>
+    </div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

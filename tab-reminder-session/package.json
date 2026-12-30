@@ -1,0 +1,12 @@
+{
+  "name": "tab-reminder-session",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TabKeeper - idle tabs and sessions (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

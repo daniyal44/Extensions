@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "MdPreview - Markdown Preview",
+  "version": "1.0.0",
+  "description": "Live Markdown preview with tables, code blocks and safe links. Local, no API key.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "MdPreview" }
+}

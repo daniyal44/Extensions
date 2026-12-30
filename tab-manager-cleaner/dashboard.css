@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+header {
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+h1 { font-size: 22px; margin: 0; }
+.subtitle { margin: 2px 0 0; color: #57606a; font-size: 13px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  padding: 7px 11px;
+}
+button.primary { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+.controls {
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.controls label { font-size: 12px; color: #57606a; }
+#filter { max-width: 320px; padding: 7px 10px; border: 1px solid #d0d7de; border-radius: 8px; font: inherit; }
+#sort { padding: 7px 10px; border: 1px solid #d0d7de; border-radius: 8px; font: inherit; }
+.summary { color: #57606a; font-size: 12px; }
+#status { max-width: 1100px; margin: 0 auto 12px; font-size: 12px; color: #57606a; min-height: 18px; }
+.tabs {
+  width: calc(100% - 40px);
+  max-width: 1100px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tabs th, .tabs td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e8edf2;
+  vertical-align: top;
+}
+.tabs th { background: #f6f8fa; font-size: 12px; color: #57606a; }
+.tabs tr:last-child td { border-bottom: none; }
+.tabs tr:hover td { background: #fafbfc; }
+.title { font-weight: 600; word-break: break-word; }
+.url-cell { color: #57606a; font-size: 12px; word-break: break-all; }
+.domain {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #1a56db;
+  font-size: 11px;
+}
+.active-tag { color: #116329; font-size: 11px; margin-left: 6px; }
+.close-row { padding: 5px 10px; font-size: 12px; }
+.empty { color: #57606a; padding: 16px; text-align: center; }

@@ -3,11 +3,12 @@
 // ============================================
 const BUTTON_STYLES = {
   base: {
-    fontSize: "13px",
+    fontSize: "12px",
+    fontFamily: "inherit",
     textDecoration: "none",
-    fontWeight: "400",
+    fontWeight: "500",
     cursor: "pointer",
-    padding: "2px 8px",
+    padding: "3px 8px",
     border: "1px solid #dadce0",
     borderRadius: "4px",
     backgroundColor: "#fff",
@@ -15,7 +16,7 @@ const BUTTON_STYLES = {
     transition: "all 0.2s",
     verticalAlign: "middle",
     lineHeight: "normal",
-    transform: "rotate(180deg) scaleX(-1)"
+    boxSizing: "border-box"
   },
   both: {
     color: "#1a73e8",  // Google blue
@@ -45,12 +46,11 @@ const BUTTON_STYLES = {
  * @returns {HTMLElement} Button element
  */
 function createButton(text, className, action, url, customStyles = {}) {
-  const btn = document.createElement('a');
+  const btn = document.createElement('button');
+  btn.type = 'button';
   btn.textContent = text;
   btn.className = className;
-  btn.setAttribute('role', 'button');
-  btn.setAttribute('tabindex', '0');
-  
+
   // Apply styles
   Object.assign(btn.style, BUTTON_STYLES.base, customStyles);
 
@@ -67,27 +67,37 @@ function createButton(text, className, action, url, customStyles = {}) {
     btn.style.boxShadow = "none";
   });
 
+  btn.addEventListener('focus', () => {
+    btn.style.outline = "2px solid #1a73e8";
+    btn.style.outlineOffset = "1px";
+  });
+
+  btn.addEventListener('blur', () => {
+    btn.style.outline = "none";
+  });
+
   // Click handler
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    
-    // Visual feedback
-    btn.style.backgroundColor = "#e8f0fe";
-    setTimeout(() => {
-      btn.style.backgroundColor = "#fff";
-    }, 200);
-    
-    // Send message to background script
-    chrome.runtime.sendMessage({ action, url });
-  });
 
-  // Keyboard accessibility
-  btn.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      btn.click();
-    }
+    if (btn.disabled) return;
+
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Opening…";
+    btn.style.backgroundColor = "#e8f0fe";
+    btn.style.opacity = "0.8";
+
+    // Send message to background script and restore the label once it settles.
+    chrome.runtime.sendMessage({ action, url }, () => {
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.disabled = false;
+        btn.style.backgroundColor = "#fff";
+        btn.style.opacity = "1";
+      }, 1500);
+    });
   });
 
   return btn;
@@ -122,29 +132,32 @@ function isValidUrl(url) {
 function addAhrefsButtons() {
   // Find all search result titles (h3 elements inside links)
   const results = document.querySelectorAll('a h3');
-  
-  results.forEach(h3 => {
+
+  results.forEach((h3) => {
     const parentLink = h3.closest('a');
-    
-    // Skip if already processed or no valid link
-    if (!parentLink || parentLink.parentElement.querySelector('.ahrefs-btn-container')) {
+
+    // Skip if this result already has its buttons.
+    if (!parentLink) return;
+    if (parentLink.nextElementSibling?.classList.contains('ahrefs-btn-container')) {
       return;
     }
 
     const url = parentLink.href;
-    
+
     // Skip invalid URLs
     if (!isValidUrl(url)) {
       return;
     }
 
-    // Create container for buttons
+    // Create container for buttons. Keep it outside the result anchor so the
+    // buttons are real buttons, not part of the search-result link.
     const container = document.createElement('span');
     container.className = 'ahrefs-btn-container';
-    container.style.marginLeft = "10px";
-    container.style.display = "inline";
-    container.style.whiteSpace = "nowrap";
-    container.style.verticalAlign = "middle";
+    container.style.display = 'flex';
+    container.style.flexWrap = 'wrap';
+    container.style.gap = '6px';
+    container.style.marginTop = '4px';
+    container.style.verticalAlign = 'middle';
 
     // Create all three buttons
     const btnBoth = createButton(
@@ -172,12 +185,10 @@ function addAhrefsButtons() {
     );
 
     // Add buttons to container
-    container.appendChild(btnBoth);
-    container.appendChild(btnTraffic);
-    container.appendChild(btnBacklinks);
+    container.append(btnBoth, btnTraffic, btnBacklinks);
 
-    // Insert container after the h3 element
-    h3.insertAdjacentElement('afterend', container);
+    // Insert the container after the result link, not inside it.
+    parentLink.insertAdjacentElement('afterend', container);
   });
 }
 

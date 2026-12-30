@@ -1,0 +1,12 @@
+{
+  "name": "reader-mode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reader Mode - distraction-free article view (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

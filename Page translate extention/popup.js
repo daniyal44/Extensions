@@ -217,11 +217,25 @@ async function detectSource() {
 
   setSourceLanguage(null, "detecting");
 
+  const detect = async () =>
+    chrome.tabs.sendMessage(currentTab.id, { action: "detectLanguage" });
+
   try {
-    const response = await chrome.runtime.sendMessage({
-      action: "detectLanguage",
-      tabId: currentTab.id,
-    });
+    let response;
+    try {
+      response = await detect();
+    } catch (_) {
+      // The content script may be missing on a tab that was open before the
+      // extension was installed/reloaded; inject it and try once more.
+      const ensured = await chrome.runtime
+        .sendMessage({ action: "ensureContent", tabId: currentTab.id })
+        .catch(() => null);
+      if (!ensured || !ensured.ok) {
+        setSourceLanguage(null, "auto");
+        return false;
+      }
+      response = await detect();
+    }
 
     if (response && response.success && response.language) {
       setSourceLanguage(response.language, "detected");

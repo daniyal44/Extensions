@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RepoDash - GitHub Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>RepoDash</h1>
+      <p class="subtitle">GitHub repository health at a glance.</p>
+    </div>
+    <span id="source" class="source">Loading...</span>
+  </header>
+
+  <section class="panel">
+    <label for="queries">Repositories (one owner/repo per line)</label>
+    <textarea id="queries" rows="3" spellcheck="false">cli/cli
+facebook/react</textarea>
+
+    <div class="row">
+      <label for="token">GitHub token (optional, for higher rate limits)</label>
+      <input id="token" type="password" autocomplete="off" placeholder="ghp_...">
+      <button id="save-token" type="button">Save token</button>
+      <button id="load" class="primary" type="button">Load repos</button>
+    </div>
+
+    <div class="row">
+      <label for="filter">Filter</label>
+      <input id="filter" type="search" placeholder="name, description or language">
+      <label for="sort">Sort</label>
+      <select id="sort">
+        <option value="stars">Stars</option>
+        <option value="updated">Recently updated</option>
+        <option value="issues">Open issues</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <p id="summary" class="summary"></p>
+  <main id="list" class="list"></main>
+
+  <script src="logic.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

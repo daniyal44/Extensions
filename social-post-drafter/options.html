@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PostGenie Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>PostGenie Options</h1>
+
+    <label for="api-key">OpenAI API key (leave blank for demo mode)</label>
+    <input id="api-key" type="password" autocomplete="off" placeholder="sk-...">
+
+    <label for="endpoint">Endpoint (OpenAI-compatible chat completions)</label>
+    <input id="endpoint" type="url" value="https://api.openai.com/v1/chat/completions">
+
+    <label for="model">Model</label>
+    <input id="model" type="text" value="gpt-4o-mini">
+
+    <label for="mode">Default mode</label>
+    <select id="mode">
+      <option value="formal">Formal tone</option>
+      <option value="hashtags">Add hashtags</option>
+      <option value="rephrase" selected>Rephrase for clarity</option>
+      <option value="shorten">Shorten</option>
+    </select>
+
+    <div class="row">
+      <button id="save" class="primary" type="button">Save settings</button>
+      <button id="clear" type="button">Clear key (demo mode)</button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <p class="note">The key stays in chrome.storage.local in your browser. PostGenie only calls the endpoint you configure. Without a key, every generation uses the local demo engine, so no text leaves your browser.</p>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

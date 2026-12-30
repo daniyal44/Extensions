@@ -1,0 +1,9 @@
+{
+  "name": "scraper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contact Scraper - lead extraction (Chrome extension, Manifest V3)",
+  "scripts": {
+    "test": "node --test tests/lead-core.test.js"
+  }
+}

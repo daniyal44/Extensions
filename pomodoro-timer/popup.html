@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pomo</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <p id="phase" class="phase">Focus</p>
+    <p id="time" class="time">25:00</p>
+    <p id="sessions" class="sessions">0 focus sessions completed</p>
+
+    <div class="buttons">
+      <button id="toggle" class="primary" type="button">Start</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+
+    <details>
+      <summary>Settings</summary>
+      <label>Work (minutes)
+        <input id="workMinutes" type="number" min="1" max="180">
+      </label>
+      <label>Break (minutes)
+        <input id="breakMinutes" type="number" min="1" max="60">
+      </label>
+      <label>Long break (minutes)
+        <input id="longBreakMinutes" type="number" min="1" max="60">
+      </label>
+      <label>Long break every
+        <input id="longBreakInterval" type="number" min="2" max="10">
+      </label>
+      <label class="check"><input id="autoStartBreak" type="checkbox"> Auto-start break</label>
+      <label class="check"><input id="autoStartWork" type="checkbox"> Auto-start work</label>
+      <button id="saveSettings" type="button">Save settings</button>
+    </details>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

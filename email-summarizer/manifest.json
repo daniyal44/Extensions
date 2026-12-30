@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ThreadPeek - Email Thread Summarizer",
+  "version": "1.0.0",
+  "description": "Summarize email threads locally (extractive) or with your own AI key. Works on Gmail and Outlook web.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*", "https://outlook.office.com/*", "https://outlook.live.com/*"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": { "default_title": "ThreadPeek" }
+}

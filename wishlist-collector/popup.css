@@ -1,0 +1,49 @@
+* { box-sizing: border-box; }
+body {
+  width: 380px;
+  margin: 0;
+  padding: 12px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+  background: #fff;
+}
+header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+h1 { font-size: 15px; margin: 0; }
+h2 { font-size: 13px; margin: 12px 0 6px; }
+.badge {
+  margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: .04em;
+  color: #57606a; background: #f6f8fa; border-radius: 999px; padding: 2px 6px;
+}
+form { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 11px; color: #57606a; }
+input, select {
+  width: 100%; padding: 6px 8px; font: inherit;
+  border: 1px solid #d0d7de; border-radius: 6px;
+}
+.row { display: flex; gap: 8px; }
+.row > div { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid transparent;
+  padding: 7px 10px;
+}
+button.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+button.primary:hover { background: #1a5fd0; }
+button.secondary { background: #f6f8fa; border-color: #d0d7de; color: #1f2328; }
+#capture { width: 100%; margin-bottom: 8px; }
+ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+li.item {
+  display: flex; gap: 8px; align-items: flex-start;
+  border: 1px solid #d0d7de; border-radius: 8px; padding: 8px;
+}
+li.item img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; background: #f6f8fa; flex: none; }
+.info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.title { font-weight: 500; word-break: break-word; }
+.meta { font-size: 11px; color: #57606a; }
+.actions { display: flex; flex-direction: column; gap: 4px; }
+.actions button, .actions select { font-size: 11px; padding: 3px 6px; }
+.empty { color: #57606a; font-size: 12px; margin: 6px 0 0; }
+.count { color: #57606a; font-weight: 400; }
+#status { min-height: 16px; color: #57606a; font-size: 12px; margin: 8px 0 0; }
+#status:empty { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 2px solid #1f6feb; outline-offset: 1px; }

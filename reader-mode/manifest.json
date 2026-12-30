@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Reader Mode - Distraction-Free View",
+  "version": "1.0.0",
+  "description": "Read the main article text in a clean, themed view. Local extraction, no API key.",
+  "permissions": ["storage", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "Reader Mode" }
+}

@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PageNotes - Contextual Notes and Todos",
+  "version": "1.0.0",
+  "description": "Quick notes and a to-do list for the site you are viewing, in a side panel.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["logic.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_title": "PageNotes - show/hide panel" }
+}

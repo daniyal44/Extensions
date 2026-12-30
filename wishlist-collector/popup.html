@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>WishCollector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>WishCollector</h1>
+    <p class="badge">Local wishlist</p>
+  </header>
+
+  <section>
+    <h2>Add product</h2>
+    <button id="capture" class="primary" type="button">Use current page</button>
+    <form id="add-form">
+      <label for="title">Product title</label>
+      <input id="title" type="text" maxlength="300" placeholder="Product name" required>
+      <div class="row">
+        <div>
+          <label for="price">Price</label>
+          <input id="price" type="text" inputmode="decimal" placeholder="1299 or 1,299.00">
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <input id="currency" type="text" maxlength="3" placeholder="USD">
+        </div>
+      </div>
+      <label for="image">Image URL (optional)</label>
+      <input id="image" type="url" placeholder="https://...">
+      <label for="list">List</label>
+      <select id="list"></select>
+      <label for="note">Note (optional)</label>
+      <input id="note" type="text" maxlength="200" placeholder="Birthday, size, why...">
+      <button class="primary" type="submit">Add to wishlist</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Lists</h2>
+    <div class="row">
+      <input id="new-list" type="text" maxlength="40" placeholder="New list name">
+      <button id="add-list" class="secondary" type="button">Add</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Items <span id="item-count" class="count"></span></h2>
+    <label class="sr" for="filter">Filter by list</label>
+    <select id="filter"></select>
+    <ul id="item-list"></ul>
+    <p id="item-empty" class="empty">No items yet.</p>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script src="logic.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
