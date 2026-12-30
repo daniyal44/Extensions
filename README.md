@@ -29,6 +29,7 @@ that runs with `npm test` (no real Chrome instance required in this environment)
 | 18 | Ruler & Color | [screen-ruler-color](screen-ruler-color/) | 1.0.0 | 14 | Pixel ruler and element color sampler with history. |
 | 19 | TabSweep | [tab-manager-cleaner](tab-manager-cleaner/) | 1.0.0 | 14 | List/filter/sort tabs and close duplicates, others, right-of-active, or filtered. |
 | 20 | Reader Mode | [reader-mode](reader-mode/) | 1.0.0 | 11 | Extracts article text into a clean, themed reading overlay. |
+| 21 | Solar Calculator | [Solar%20Panel%20Calculator](Solar%20Panel%20Calculator/) | 1.0.0 | 9 | Sizes a solar system from bill or units: panels, production, savings, payback. |
 
 Also in the repo:
 

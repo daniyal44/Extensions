@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Solar Panel Calculator",
+  "version": "1.0.0",
+  "description": "Estimate solar system size, panel count, production, savings and payback from your bill or units. Local, no API key.",
+  "permissions": ["storage"],
+  "action": { "default_popup": "popup.html", "default_title": "Solar Panel Calculator" }
+}
