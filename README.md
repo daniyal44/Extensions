@@ -80,8 +80,18 @@ npm test
   API keys are entered in the extension options and stored in `chrome.storage.local`
   in the browser; no keys or credentials are committed here.
 
+## Push helper
+
+Double-click `github.bat` in the repo root: it pushes the current branch to
+`origin` and sets the upstream if missing. If GitHub asks for credentials, use
+your GitHub username and a personal access token with repo access as the password
+(or run `git config --global credential.helper manager` once to sign in through
+Windows Credential Manager). Commit your changes first - the script pushes, it
+does not commit uncommitted edits.
+
 ## Repository layout
 
+- `github.bat` - double-click helper that pushes the current branch to GitHub.
 - `<extension>/` - one extension per folder (manifest at root).
 - `_MASTER_SKILL/extension-development-skill.md` - shared Manifest V3 build skill.
 - `Chrome_Extension_Market_Research_and_Master_Skill.md` - research/prompt pack.
